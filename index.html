@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>II BAMS – Dravyaguna (Term 1) | MCQ Assessment</title>
+  <meta name="description" content="II BAMS Dravyaguna Term-1 MCQ assessment with PDF report" />
+  <!-- Pastel, clean UI -->
+  <style>
+    :root{
+      --bg:#f7fafc;
+      --card:#ffffff;
+      --accent:#6c9bcf;
+      --accent-2:#8ec5e7;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --ok:#10b981;
+      --bad:#ef4444;
+      --warn:#f59e0b;
+      --border:#e5e7eb;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      background: linear-gradient(135deg,#eef6ff 0%, #fdfdff 60%, #f8fbff 100%);
+      color:var(--text);
+    }
+    .container{
+      max-width: 980px; margin: 24px auto; padding: 16px;
+    }
+    .card{
+      background:var(--card); border:1px solid var(--border);
+      border-radius: 16px; padding: 20px; box-shadow: 0 10px 25px rgba(28,60,124,.06);
+    }
+    h1{
+      margin:0 0 6px; font-weight:800; letter-spacing:.2px;
+      font-size: clamp(22px, 2.4vw, 30px);
+      background: linear-gradient(90deg, var(--accent), #4c7fc5);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .subtitle{ color:var(--muted); margin:0 0 18px; }
+    .grid{
+      display:grid; gap:14px;
+    }
+    @media(min-width:720px){
+      .grid-2{ grid-template-columns: 1fr 1fr; }
+    }
+    label{ font-weight:600; font-size:14px; color:#374151; }
+    input, select{
+      width:100%; padding:12px 14px; border:1px solid var(--border);
+      border-radius: 12px; background:#fbfdff; color:var(--text);
+      outline:none; transition: box-shadow .2s ease, border-color .2s ease;
+    }
+    input:focus, select:focus{ border-color: var(--accent); box-shadow: 0 0 0 4px rgba(108,155,207,.15); }
+    .q{
+      border:1px solid var(--border); border-radius:14px; padding:16px; background:#fff;
+    }
+    .q-title{
+      font-weight:700; margin-bottom:10px; color:#0f172a;
+    }
+    .options{
+      display:grid; gap:8px;
+    }
+    @media(min-width:640px){
+      .options{ grid-template-columns: 1fr 1fr; }
+    }
+    .opt{
+      display:flex; align-items:flex-start; gap:10px;
+      border:1px solid var(--border); padding:10px 12px; border-radius:12px; background:#fdfefe;
+      transition: border-color .15s ease, transform .08s ease;
+    }
+    .opt:hover{ border-color:#cfe3fb; transform: translateY(-1px); }
+    .actions{
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;
+    }
+    button{
+      border:0; padding:12px 16px; border-radius:12px; font-weight:700; cursor:pointer;
+      transition: transform .06s ease, box-shadow .2s ease, opacity .2s ease;
+    }
+    .primary{ background: linear-gradient(90deg, var(--accent), var(--accent-2)); color:white; box-shadow: 0 8px 18px rgba(108,155,207,.28); }
+    .primary:hover{ transform: translateY(-1px); }
+    .ghost{ background:#eef6ff; color:#1f3a5f; }
+    .danger{ background:#fee2e2; color:#7f1d1d; }
+    .note{ font-size:13px; color:var(--muted); }
+    .score-pill{
+      display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px;
+      font-weight:800; letter-spacing:.2px; background:#eefbf5; color:#065f46; border:1px solid #b7f0d5;
+    }
+    .badge{
+      display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700;
+      border:1px solid var(--border); background:#f5faff; color:#0b3c6d;
+    }
+    .result-row{
+      border-top:1px dashed #e9eef7; padding-top:10px; margin-top:10px;
+      display:flex; justify-content:space-between; gap:8px; align-items:center;
+      font-size:14px;
+    }
+    .ok{ color:var(--ok); font-weight:700; }
+    .bad{ color:var(--bad); font-weight:700; }
+    footer{
+      text-align:center; color:var(--muted); font-size:12px; margin:18px 0 6px;
+    }
+    /* Print layout for clean PDF if user uses browser print */
+    @media print{
+      .actions, header, footer{ display:none !important; }
+      body{ background:white; }
+      .card{ box-shadow:none; border:0; }
+    }
+  </style>
+
+  <!-- jsPDF & html2canvas (CDN) for client-side PDF generation -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-Ykq0o8J0m1A2ZkJwKqkGQbMFf5d7M4iH2YQ5gqzYQK5p9g0p1T8x8g9dM7cXhZ8v0pJdV8zv1o4I9qyxr1w2aw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNa5H0H2W7C9lF3b3D8W1G0mVqH8l0wR1gqgF0oQ8r7Qok2x2Q2Qk1C2JQ2mXw1o3S6sYbCqv9cGkQ4EJp+Y1w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="card" style="margin-bottom:14px;">
+      <h1>II BAMS – Dravyaguna (Term 1) MCQ Assessment</h1>
+      <p class="subtitle">AyUG-DG • Fundamental Dravyaguna • 10 Questions • No negative marking</p>
+      <div class="grid grid-2">
+        <div>
+          <label for="studentName">Student Name</label>
+          <input id="studentName" type="text" placeholder="Enter full name" autocomplete="name" />
+        </div>
+        <div>
+          <label for="regNo">Registration Number</label>
+          <input id="regNo" type="text" placeholder="Enter registration number" />
+        </div>
+        <div>
+          <label for="batch">Batch</label>
+          <input id="batch" type="text" placeholder="e.g., 2024–25" />
+        </div>
+        <div style="display:flex; align-items:end;">
+          <span class="badge">Term 1: Dravyaguna Vigyana • Dravya • Guna • Rasa • Vipaka • Virya • Prabhava • Interrelation • Karma</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Questionnaire -->
+    <main id="quiz" class="card">
+      <h2 style="margin:0 0 8px;">Questions</h2>
+      <p class="note" style="margin-top:0">Select one option for each question. Fields marked with * are required.</p>
+      <div id="questions"></div>
+
+      <div class="actions">
+        <button class="primary" id="submitBtn">Submit &amp; View Result</button>
+        <button class="ghost" id="downloadBtn" disabled>Download PDF Report</button>
+        <button class="danger" id="resetBtn">Reset</button>
+      </div>
+    </main>
+
+    <!-- Report (rendered after submit) -->
+    <section id="reportCard" class="card" style="margin-top:14px; display:none;">
+      <h2 style="margin:0 0 8px;">Assessment Report</h2>
+      <div id="reportHeader" style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+        <div class="score-pill" id="scorePill">Score: 0/10</div>
+        <span class="badge" id="timestamp"></span>
+      </div>
+      <div style="margin-top:10px;">
+        <div><strong>Name:</strong> <span id="rName">-</span></div>
+        <div><strong>Registration No.:</strong> <span id="rReg">-</span></div>
+        <div><strong>Batch:</strong> <span id="rBatch">-</span></div>
+      </div>
+      <div id="resultBreakdown" style="margin-top:12px;"></div>
+      <p class="note" style="margin-top:10px;">
+        Note: The report shows whether your chosen responses were correct or incorrect. The answer key is not displayed.
+      </p>
+    </section>
+
+    <footer>© Dravyaguna – II BAMS • NCISM-aligned formative tool (Term 1)</footer>
+  </div>
+
+  <script>
+    // ====== DATA: 10 MCQs (Term 1 – Fundamental Dravyaguna) ======
+    // For integrity: we only show correctness in the report, not the correct answer text.
+    const QUESTIONS = [
+      {
+        q: "Panchabhoutikatva of Dravya refers to the constitution by:",
+        opts: ["Doshas", "Mahabhutas", "Rasas", "Dhatus"],
+        ans: 1
+      },
+      {
+        q: "Which statement best distinguishes Virya from Guna?",
+        opts: [
+          "Virya denotes potency; Guna denotes property",
+          "Virya is identical to Guna",
+          "Virya is Panchabhoutika; Guna is Dosha-specific",
+          "Guna acts through Anubandha; Virya acts independently"
+        ],
+        ans: 0
+      },
+      {
+        q: "Katu Rasa is predominantly associated with which actions?",
+        opts: ["Deepana & Lekhana", "Brimhana & Rasayana", "Balya & Medhya", "Sthambhana & Grahi"],
+        ans: 0
+      },
+      {
+        q: "Vipaka primarily indicates:",
+        opts: ["Post-digestive effect", "Taste perception pathway", "Intrinsic potency", "Specific Prabhava only"],
+        ans: 0
+      },
+      {
+        q: "Anurasa means:",
+        opts: ["Secondary taste perceived after primary taste", "Taste perceived only by tongue tip", "Taste unrelated to Rasa", "Taste determined solely by Virya"],
+        ans: 0
+      },
+      {
+        q: "Samanapratyayarabdha and Vichitrapratyayarabdha are concepts under:",
+        opts: ["Vipaka", "Prabhava", "Virya", "Guna"],
+        ans: 1
+      },
+      {
+        q: "Interrelation of Rasa–Guna–Virya–Vipaka–Prabhava primarily explains:",
+        opts: ["Pharmacognosy only", "Pharmacodynamics strength & effect", "Drug extraction methods", "Field collection practices"],
+        ans: 1
+      },
+      {
+        q: "Deepana and Pachana correspond best to:",
+        opts: ["Appetizers and Digestives", "Diuretics and Laxatives", "Hemostatics and Coagulants", "Expectorants and Antitussives"],
+        ans: 0
+      },
+      {
+        q: "Gurvadi Gunas act on Dosha, Dhatu, Mala with clinical applications. 'Laghu' typically tends to be:",
+        opts: ["Brimhana (nourishing)", "Rukshana (drying) with Deepana tendency", "Guru (heavy) and Sthira", "Sthambhana (astringent binding)"],
+        ans: 1
+      },
+      {
+        q: "Bheshajavacharaniya (criteria for drug selection) in Term-1 context aligns MOST with:",
+        opts: ["Choosing Prashasta Bheshaja appropriate to Vyadhi & Avastha", "Only identifying adulteration", "Only TLC profiling", "Only RET conservation"],
+        ans: 0
+      }
+    ];
+
+    // ====== DOM HELPERS ======
+    const $ = (sel)=>document.querySelector(sel);
+    const $$ = (sel)=>document.querySelectorAll(sel);
+
+    // Build questions dynamically
+    function renderQuestions(){
+      const wrap = $("#questions");
+      wrap.innerHTML = "";
+      QUESTIONS.forEach((item, idx)=>{
+        const qBox = document.createElement("div");
+        qBox.className = "q";
+        qBox.innerHTML = `
+          <div class="q-title">Q${idx+1}. ${item.q} <span class="note">*</span></div>
+          <div class="options">
+            ${item.opts.map((op, i)=>`
+              <label class="opt">
+                <input type="radio" name="q${idx}" value="${i}" style="margin-top:4px;" />
+                <span>${String.fromCharCode(97+i)}. ${op}</span>
+              </label>
+            `).join("")}
+          </div>
+        `;
+        wrap.appendChild(qBox);
+      });
+    }
+
+    function getStudentMeta(){
+      return {
+        name: $("#studentName").value.trim(),
+        reg: $("#regNo").value.trim(),
+        batch: $("#batch").value.trim()
+      };
+    }
+
+    function validateForm(){
+      const meta = getStudentMeta();
+      if(!meta.name || !meta.reg || !meta.batch){
+        alert("Please enter Name, Registration Number and Batch.");
+        return false;
+      }
+      // Ensure each question answered
+      for(let i=0;i<QUESTIONS.length;i++){
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        if(!chosen){
+          alert(`Please answer Question ${i+1}.`);
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function evaluate(){
+      const responses = [];
+      let score = 0;
+      for(let i=0;i<QUESTIONS.length;i++){
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        const picked = Number(chosen?.value ?? -1);
+        const correct = QUESTIONS[i].ans;
+        const ok = picked === correct;
+        if(ok) score++;
+        responses.push({picked, ok});
+      }
+      return {score, responses};
+    }
+
+    function lockInputs(){
+      $$("input[type=radio]").forEach(r=>r.disabled = true);
+      $("#studentName").disabled = true;
+      $("#regNo").disabled = true;
+      $("#batch").disabled = true;
+      $("#submitBtn").disabled = true;
+      $("#downloadBtn").disabled = false;
+    }
+
+    function resetAll(){
+      // Clear inputs
+      $$("input[type=text]").forEach(i=>i.value="");
+      // Clear radios
+      $$("input[type=radio]").forEach(r=>{ r.checked = false; r.disabled = false; });
+      // Enable
+      $("#studentName").disabled = false;
+      $("#regNo").disabled = false;
+      $("#batch").disabled = false;
+      $("#submitBtn").disabled = false;
+      $("#downloadBtn").disabled = true;
+      // Hide report
+      $("#reportCard").style.display = "none";
+      // Scroll top
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    function formatIST(d=new Date()){
+      // Asia/Kolkata time without external libs
+      try{
+        return new Intl.DateTimeFormat('en-IN', {
+          dateStyle:'medium', timeStyle:'short', hour12:true, timeZone:'Asia/Kolkata'
+        }).format(d);
+      }catch(e){
+        return d.toLocaleString();
+      }
+    }
+
+    function renderReport(score, responses){
+      const meta = getStudentMeta();
+      $("#rName").textContent = meta.name || "-";
+      $("#rReg").textContent = meta.reg || "-";
+      $("#rBatch").textContent = meta.batch || "-";
+      $("#scorePill").textContent = `Score: ${score}/${QUESTIONS.length}`;
+      $("#timestamp").textContent = `Completed: ${formatIST()}`;
+
+      const breakdown = $("#resultBreakdown");
+      breakdown.innerHTML = "";
+      responses.forEach((r, i)=>{
+        const row = document.createElement("div");
+        row.className = "result-row";
+        // We do not show the correct option explicitly
+        const chosenText = (r.picked>=0) ? `${String.fromCharCode(97+r.picked)}` : "—";
+        row.innerHTML = `
+          <div><strong>Q${i+1}.</strong> ${QUESTIONS[i].q}</div>
+          <div class="${r.ok?'ok':'bad'}">${r.ok ? 'Correct' : `Incorrect (you chose ${chosenText})`}</div>
+        `;
+        breakdown.appendChild(row);
+      });
+
+      $("#reportCard").style.display = "block";
+      // Scroll to report
+      document.getElementById("reportCard").scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    async function downloadPDF(){
+      // Use html2canvas to rasterize the report card, then pipe to jsPDF
+      const reportEl = document.getElementById("reportCard");
+      const { jsPDF } = window.jspdf || {};
+      if(!jsPDF){
+        alert("PDF library failed to load. You can use your browser's Print to PDF.");
+        return;
+      }
+      const canvas = await html2canvas(reportEl, {scale:2, backgroundColor:"#ffffff"});
+      const imgData = canvas.toDataURL("image/png");
+
+      const pdf = new jsPDF({ unit:'pt', format:'a4' });
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+
+      // Fit image to width; maintain aspect ratio
+      const imgWidth = pageWidth - 40; // 20pt margin on each side
+      const imgHeight = canvas.height * (imgWidth / canvas.width);
+
+      let y = 20;
+      if(imgHeight < pageHeight - 40){
+        pdf.addImage(imgData, 'PNG', 20, y, imgWidth, imgHeight);
+      } else {
+        // Multi-page if long
+        let remainingHeight = imgHeight;
+        let sX = 0, sY = 0;
+        const ratio = imgWidth / canvas.width;
+        while(remainingHeight > 0){
+          const pageCanvas = document.createElement('canvas');
+          const pageCtx = pageCanvas.getContext('2d');
+          pageCanvas.width = canvas.width;
+          const pagePixelHeight = Math.min(canvas.height - sY, Math.floor((pageHeight - 40)/ratio));
+          pageCanvas.height = pagePixelHeight;
+
+          pageCtx.drawImage(canvas, 0, sY, canvas.width, pagePixelHeight, 0, 0, canvas.width, pagePixelHeight);
+          const pageImg = pageCanvas.toDataURL('image/png');
+          if(sY === 0){
+            pdf.addImage(pageImg, 'PNG', 20, 20, imgWidth, pagePixelHeight * ratio);
+          } else {
+            pdf.addPage();
+            pdf.addImage(pageImg, 'PNG', 20, 20, imgWidth, pagePixelHeight * ratio);
+          }
+          sY += pagePixelHeight;
+          remainingHeight -= pagePixelHeight;
+        }
+      }
+
+      const meta = getStudentMeta();
+      const fileName = `DG_Term1_Assessment_${(meta.name||'Student').replace(/\s+/g,'_')}.pdf`;
+      pdf.save(fileName);
+    }
+
+    // ====== EVENT HANDLERS ======
+    document.addEventListener("DOMContentLoaded", ()=>{
+      renderQuestions();
+
+      $("#submitBtn").addEventListener("click", ()=>{
+        if(!validateForm()) return;
+        const {score, responses} = evaluate();
+        renderReport(score, responses);
+        lockInputs();
+      });
+
+      $("#downloadBtn").addEventListener("click", downloadPDF);
+
+      $("#resetBtn").addEventListener("click", ()=>{
+        if(confirm("Clear all inputs and start over?")){
+          resetAll();
+          renderQuestions();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
